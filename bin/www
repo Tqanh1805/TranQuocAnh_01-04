@@ -21,6 +21,10 @@ app.set('port', port);
 
 var server = http.createServer(app);
 
+// Socket.io initialization
+const socketHandler = require('../utils/socketHandler');
+socketHandler.init(server);
+
 /**
  * Listen on provided port, on all network interfaces.
  */

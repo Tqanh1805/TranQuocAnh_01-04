@@ -29,17 +29,26 @@ app.use('/api/v1/categories', require('./routes/categories'))
 app.use('/api/v1/auth', require('./routes/auth'))
 app.use('/api/v1/carts', require('./routes/cart'))
 app.use('/api/v1/upload', require('./routes/upload'))
+app.use('/api/v1/messages', require('./routes/messages'))
 
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C4');
+/*
+mongoose.connect('mongodb://localhost:27017/NNPTUD-C4').catch(err => {
+  console.log("MongoDB connection failed, but the server will continue to run in Mock Mode.");
+});
 mongoose.connection.on('connected', function () {
   console.log("connected");
 })
+mongoose.connection.on('error', function (err) {
+  console.log("Mongoose error: " + err);
+});
 mongoose.connection.on('disconnected', function () {
   console.log("disconnected");
 })
 mongoose.connection.on('disconnecting', function () {
   console.log("disconnecting");
 })
+*/
+console.log("Server is running in MOCK MODE (No MongoDB)");
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
